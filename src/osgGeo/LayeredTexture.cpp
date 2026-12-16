@@ -1087,7 +1087,7 @@ void LayeredTexture::setDataLayerImage( int id, osg::Image* image, bool freezewh
 	const int t = powerOf2Ceil( image->t() );
 
 	bool rescaleImage = s>image->s() || t>image->t();
-	if ( image->s()>=8 && image->t()>=8 && s*t>int(_maxTextureCopySize) )
+	if ( image->s()>=8 && image->t()>=8 && pixel_uint(s)*pixel_uint(t)>_maxTextureCopySize )
 	    rescaleImage = false;
 
 	if ( rescaleImage && !layer.do3D() && _textureSizePolicy!=AnySize && id!=_compositeLayerId )
