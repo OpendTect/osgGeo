@@ -239,31 +239,31 @@ static void copyImageTile( const osg::Image& srcImage, osg::Image& tileImage, co
     tileImage.allocateImage( xSize, ySize, 1, srcImage.getPixelFormat(), srcImage.getDataType(), srcImage.getPacking() );
 
     const int pixelSize = srcImage.getPixelSizeInBits()/8;
-    int xStep = pixelSize; int yStep = pixelSize; int zStep = pixelSize;
+    ptrdiff_t xStep = pixelSize; ptrdiff_t yStep = pixelSize; ptrdiff_t zStep = pixelSize;
 
     if ( dataOrder==osgGeo::STR )
     {
-	yStep *= srcImage.s(); zStep *= srcImage.s()*srcImage.t();
+	yStep *= srcImage.s(); zStep *= ptrdiff_t(srcImage.s())*srcImage.t();
     }
     else if ( dataOrder==osgGeo::SRT )
     {
-	zStep *= srcImage.s(); yStep *= srcImage.s()*srcImage.r();
+	zStep *= srcImage.s(); yStep *= ptrdiff_t(srcImage.s())*srcImage.r();
     }
     else if ( dataOrder==osgGeo::TRS )
     {
-	xStep *= srcImage.r(); yStep *= srcImage.r()*srcImage.s();
+	xStep *= srcImage.r(); yStep *= ptrdiff_t(srcImage.r())*srcImage.s();
     }
     else if ( dataOrder==osgGeo::TSR )
     {
-	xStep *= srcImage.t(); zStep *= srcImage.t()*srcImage.s();
+	xStep *= srcImage.t(); zStep *= ptrdiff_t(srcImage.t())*srcImage.s();
     }
     else if ( dataOrder==osgGeo::RST )
     {
-	zStep *= srcImage.t(); xStep *= srcImage.t()*srcImage.r();
+	zStep *= srcImage.t(); xStep *= ptrdiff_t(srcImage.t())*srcImage.r();
     }
     else if ( dataOrder==osgGeo::RTS )
     {
-	yStep *= srcImage.r(); xStep *= srcImage.r()*srcImage.t();
+	yStep *= srcImage.r(); xStep *= ptrdiff_t(srcImage.r())*srcImage.t();
     }
 
     unsigned char* tilePtr = tileImage.data();
@@ -2322,7 +2322,7 @@ osg::StateSet* LayeredTexture::createCutoutStateSet( const osg::Vec2f& origin, c
 	    {
 		dataOrigin = image->data(tileOrigin.x(),sliceNr,0);
 		rowLength *= image->r();
-		dataOrigin += tileOrigin.y() * rowLength * image->getPixelSizeInBits()/8;
+		dataOrigin += ptrdiff_t(tileOrigin.y()) * rowLength * (image->getPixelSizeInBits()/8);
 	    }
 
 	    tileImage->setUserData( image );
